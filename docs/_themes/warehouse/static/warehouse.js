@@ -40,6 +40,8 @@
         const searchField = topbar.querySelector('input[name="q"]');
         const fullPlaceholder = searchField.placeholder;
 
+        const sectionLinks = sidebar.querySelectorAll(".nav-group > a");
+
         function updateSidebar() {
             searchField.placeholder = mobile.matches ? searchField.dataset.shortPlaceholder : fullPlaceholder;
             const drawerOpen = mobile.matches && root.dataset.drawer === "open";
@@ -48,6 +50,10 @@
                 ? (expanded ? toggle.dataset.close : toggle.dataset.open)
                 : (expanded ? toggle.dataset.collapse : toggle.dataset.expand);
 
+            for (const link of sectionLinks) {
+                if (!mobile.matches && !expanded) link.title = link.getAttribute("aria-label");
+                else link.removeAttribute("title");
+            }
             sidebar.inert = mobile.matches && !drawerOpen;
             topbar.inert = drawerOpen;
             main.inert = drawerOpen;

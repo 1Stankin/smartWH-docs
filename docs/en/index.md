@@ -1,85 +1,43 @@
-# Smart Warehouse
+# Smart Warehouse documentation
 
 :::{container} home-intro
 
-The operator creates tasks on the desktop and the warehouse worker sees them on Android. A shared server tracks stock at each location and records warehouse operations.
+Set up the test warehouse and connect both apps. Find guides for operators and warehouse workers, an overview of the system, and the API reference.
 
 :::
 
-::::{container} home-routes
-
-:::{container} home-card home-start
-
-[Quick start](getting-started/index.md)
-
-Connect both apps to the test warehouse and create your first task.
-
-:::
-
-:::{container} home-card home-operator
-
-[For operators](operator/index.md)
-
-Find an item, create a task and check stock on the map.
-
-:::
-
-:::{container} home-card home-worker
-
-[For warehouse workers](storekeeper/index.md)
-
-Open a task on your phone and check its product and location.
-
-:::
-
-:::{container} home-card home-dev
-
-[For developers](development/index.md)
-
-Explore the architecture, HTTP API and warehouse operation checks.
-
-:::
-
-::::
-
-::::{container} home-panels
-
-:::{container} home-map
-
-```{rubric} Warehouse map
-:heading-level: 2
-```
-
-Select a location to see which product it holds and how many units are available.
-
-```{figure} ../assets/screenshots/desktop/warehouse-map.png
-:alt: The desktop app showing the stock at the selected location. Open the warehouse map guide.
-:target: operator/map-and-stock/
-```
-
-[Find an item on the map](operator/map-and-stock.md)
-
-:::
-
-:::{container} home-demo
-
-```{rubric} Demonstration
-:heading-level: 2
-```
-
-See how three warehouse operations change the stock of bottled water at two locations.
-
-| Operation | A-1-1 | A-1-2 |
-| :--- | ---: | ---: |
-| Put away 10 | 10 | 0 |
-| Transfer 4 | 6 | 4 |
-| Pick 3 | 6 | 1 |
-
-[Watch the demonstration](demo/index.md)
-
-:::
-
-::::
+<nav class="home-directory" aria-label="Documentation sections">
+  <a class="home-entry" href="getting-started/">
+    <span class="home-glyph home-glyph-start" aria-hidden="true"></span>
+    <span class="home-title">Quick start</span>
+    <span class="home-description">Connect the desktop and phone to one server and create your first task.</span>
+  </a>
+  <a class="home-entry" href="operator/">
+    <span class="home-glyph home-glyph-operator" aria-hidden="true"></span>
+    <span class="home-title">For operators</span>
+    <span class="home-description">Find an item on the map, create a task and check the operation log.</span>
+  </a>
+  <a class="home-entry" href="storekeeper/">
+    <span class="home-glyph home-glyph-worker" aria-hidden="true"></span>
+    <span class="home-title">For warehouse workers</span>
+    <span class="home-description">Open a task on Android and check the product, quantity and location.</span>
+  </a>
+  <a class="home-entry" href="development/">
+    <span class="home-glyph home-glyph-dev" aria-hidden="true"></span>
+    <span class="home-title">For developers</span>
+    <span class="home-description">Explore the architecture, test data and warehouse operation checks.</span>
+  </a>
+  <a class="home-entry" href="development/api/">
+    <span class="home-glyph home-glyph-api" aria-hidden="true"></span>
+    <span class="home-title">HTTP API</span>
+    <span class="home-description">Look up request parameters, response examples and server error codes.</span>
+  </a>
+  <a class="home-entry" href="demo/">
+    <span class="home-glyph home-glyph-demo" aria-hidden="true"></span>
+    <span class="home-title">Demonstration</span>
+    <span class="home-description">Watch the screencast and follow a product through putaway, transfer and picking.</span>
+  </a>
+</nav>
 
 ```{toctree}
 :hidden:

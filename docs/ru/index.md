@@ -1,85 +1,43 @@
-# Smart Warehouse
+# Документация Smart Warehouse
 
 :::{container} home-intro
 
-Оператор выдаёт задания с компьютера, кладовщик видит их на Android. Общий сервер хранит остатки по ячейкам и журнал складских операций.
+Запустите тестовый склад и подключите приложения. Здесь собраны руководства для оператора и кладовщика, описание системы и справочник API.
 
 :::
 
-::::{container} home-routes
-
-:::{container} home-card home-start
-
-[Быстрый старт](getting-started/index.md)
-
-Подключите оба приложения к тестовому складу и создайте первое задание.
-
-:::
-
-:::{container} home-card home-operator
-
-[Оператору](operator/index.md)
-
-Найдите товар, выдайте задание и сверьте остатки на карте.
-
-:::
-
-:::{container} home-card home-worker
-
-[Кладовщику](storekeeper/index.md)
-
-Откройте задание на телефоне и проверьте товар и адрес ячейки.
-
-:::
-
-:::{container} home-card home-dev
-
-[Разработчику](development/index.md)
-
-Изучите устройство системы, HTTP API и проверки складских операций.
-
-:::
-
-::::
-
-::::{container} home-panels
-
-:::{container} home-map
-
-```{rubric} Карта склада
-:heading-level: 2
-```
-
-Выберите ячейку, чтобы узнать, какой товар в ней хранится и сколько единиц доступно.
-
-```{figure} ../assets/screenshots/desktop/warehouse-map.png
-:alt: Десктопное приложение с выбранной ячейкой и её содержимым. Открыть руководство по карте.
-:target: operator/map-and-stock/
-```
-
-[Как найти товар на карте](operator/map-and-stock.md)
-
-:::
-
-:::{container} home-demo
-
-```{rubric} Демонстрация
-:heading-level: 2
-```
-
-Как меняются остатки питьевой воды при трёх операциях на тестовом складе.
-
-| Операция | A-1-1 | A-1-2 |
-| :--- | ---: | ---: |
-| Разместить 10 | 10 | 0 |
-| Переместить 4 | 6 | 4 |
-| Отобрать 3 | 6 | 1 |
-
-[Посмотреть демонстрацию](demo/index.md)
-
-:::
-
-::::
+<nav class="home-directory" aria-label="Разделы документации">
+  <a class="home-entry" href="getting-started/">
+    <span class="home-glyph home-glyph-start" aria-hidden="true"></span>
+    <span class="home-title">Быстрый старт</span>
+    <span class="home-description">Подключите десктоп и телефон к одному серверу и создайте первое задание.</span>
+  </a>
+  <a class="home-entry" href="operator/">
+    <span class="home-glyph home-glyph-operator" aria-hidden="true"></span>
+    <span class="home-title">Оператору</span>
+    <span class="home-description">Найдите товар на карте, создайте задание и проверьте результат в журнале.</span>
+  </a>
+  <a class="home-entry" href="storekeeper/">
+    <span class="home-glyph home-glyph-worker" aria-hidden="true"></span>
+    <span class="home-title">Кладовщику</span>
+    <span class="home-description">Откройте задание на Android и сверьте товар, количество и адрес ячейки.</span>
+  </a>
+  <a class="home-entry" href="development/">
+    <span class="home-glyph home-glyph-dev" aria-hidden="true"></span>
+    <span class="home-title">Разработчику</span>
+    <span class="home-description">Изучите архитектуру, тестовые данные и проверки складских операций.</span>
+  </a>
+  <a class="home-entry" href="development/api/">
+    <span class="home-glyph home-glyph-api" aria-hidden="true"></span>
+    <span class="home-title">HTTP API</span>
+    <span class="home-description">Посмотрите параметры запросов, примеры ответов и коды ошибок сервера.</span>
+  </a>
+  <a class="home-entry" href="demo/">
+    <span class="home-glyph home-glyph-demo" aria-hidden="true"></span>
+    <span class="home-title">Демонстрация</span>
+    <span class="home-description">Посмотрите скринкаст и повторите размещение, перемещение и отбор товара.</span>
+  </a>
+</nav>
 
 ```{toctree}
 :hidden:

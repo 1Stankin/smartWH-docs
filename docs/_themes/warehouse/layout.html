@@ -9,7 +9,7 @@
 {% set collapse_sidebar = 'Свернуть панель' if ru else 'Collapse sidebar' %}
 
 {% macro nav_link(doc, label, icon='') -%}
-  <a class="nav-link" href="{{ pathto(doc)|e }}" {% if doc == pagename %}aria-current="page"{% endif %} title="{{ label|e }}" aria-label="{{ label|e }}">
+  <a class="nav-link" href="{{ pathto(doc)|e }}" {% if doc == pagename %}aria-current="page"{% endif %} aria-label="{{ label|e }}">
     {% if icon %}<span class="nav-icon" aria-hidden="true" style="mask-image: url('{{ pathto('_static/icons/' ~ icon ~ '.svg', 1)|e }}')"></span>{% endif %}
     <span class="nav-label">{{ label|e }}</span>
   </a>
