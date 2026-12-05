@@ -1,9 +1,9 @@
 <nav class="languages" aria-label="{{ 'Язык' if language == 'ru' else 'Language' }}">
   {% for code, name in [('ru', 'Русский'), ('en', 'English')] %}
     {% if language == code %}
-      <span lang="{{ code }}" aria-current="true">{{ name }}</span>
+      <span lang="{{ code }}" aria-current="true" aria-label="{{ code|upper }} — {{ name }}" title="{{ name }}">{{ code|upper }}</span>
     {% else %}
-      <a href="{{ languages_root | default(content_root ~ '../') }}{{ code }}/{{ translated_route }}" hreflang="{{ code }}" lang="{{ code }}">{{ name }}</a>
+      <a href="{{ languages_root | default(content_root ~ '../') }}{{ code }}/{{ translated_route }}" hreflang="{{ code }}" lang="{{ code }}" aria-label="{{ code|upper }} — {{ name }}" title="{{ name }}">{{ code|upper }}</a>
     {% endif %}
   {% endfor %}
 </nav>

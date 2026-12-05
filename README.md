@@ -24,7 +24,7 @@ uv run python -m http.server 8001 --bind 127.0.0.1 --directory _build/html
 Для редактирования русской версии с автоматическим обновлением браузера запустите в отдельном терминале:
 
 ```bash
-uv run sphinx-autobuild -b dirhtml -c docs -D language=ru -A languages_root=http://127.0.0.1:8001/ --watch docs/assets --watch docs/_templates --watch docs/conf.py --port 8002 docs/ru _build/live/ru
+uv run sphinx-autobuild -b dirhtml -c docs -D language=ru -A languages_root=http://127.0.0.1:8001/ --watch docs/assets --watch docs/_templates --watch docs/_themes --watch docs/conf.py --port 8002 docs/ru _build/live/ru
 ```
 
 Для английской версии замените `ru` на `en`. На порту 8002 показывается выбранная версия. Переключатель языка ведёт к соответствующей статье в общей сборке на порту 8001.

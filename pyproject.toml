@@ -6,7 +6,6 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "sphinx>=8,<10",
     "myst-parser>=4,<6",
-    "furo>=2024.8.6",
 ]
 
 [dependency-groups]

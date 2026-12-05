@@ -1,0 +1,96 @@
+{% extends "basic/layout.html" %}
+{% set ru = language == 'ru' %}
+{% set home_label = 'Главная' if ru else 'Home' %}
+{% set nav_label = 'Разделы документации' if ru else 'Documentation sections' %}
+{% set search_label = 'Поиск по документации' if ru else 'Search documentation' %}
+{% set open_menu = 'Открыть меню' if ru else 'Open menu' %}
+{% set close_menu = 'Закрыть меню' if ru else 'Close menu' %}
+{% set expand_sidebar = 'Развернуть панель' if ru else 'Expand sidebar' %}
+{% set collapse_sidebar = 'Свернуть панель' if ru else 'Collapse sidebar' %}
+
+{% macro nav_link(doc, label, icon='') -%}
+  <a class="nav-link" href="{{ pathto(doc)|e }}" {% if doc == pagename %}aria-current="page"{% endif %} title="{{ label|e }}" aria-label="{{ label|e }}">
+    {% if icon %}<span class="nav-icon" aria-hidden="true" style="mask-image: url('{{ pathto('_static/icons/' ~ icon ~ '.svg', 1)|e }}')"></span>{% endif %}
+    <span class="nav-label">{{ label|e }}</span>
+  </a>
+{%- endmacro %}
+
+{% macro ui_icon(path, class_name='') -%}
+  <svg class="{{ class_name }}" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{ path }}"/></svg>
+{%- endmacro %}
+
+{% block htmltitle %}
+  <title>{% if pagename != root_doc %}{{ title|striptags|e }} · {% endif %}Smart Warehouse</title>
+{% endblock %}
+{% block relbar1 %}{% endblock %}
+{% block relbar2 %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+  <a class="skip-link" href="#main-content">{{ 'К содержанию' if ru else 'Skip to content' }}</a>
+  <div class="app-shell{% if pagename == root_doc %} is-home{% elif pagename == 'search' %} is-search{% endif %}">
+    <aside class="app-sidebar" id="app-sidebar" aria-label="{{ nav_label }}">
+      <a class="app-brand" href="{{ pathto(root_doc)|e }}" aria-label="Smart Warehouse · {{ home_label }}">
+        <img class="brand-logo--light" width="36" height="36" src="{{ pathto('_static/branding/logo-light.svg', 1) }}" alt="">
+        <img class="brand-logo--dark" width="36" height="36" src="{{ pathto('_static/branding/logo-dark.svg', 1) }}" alt="">
+        <span class="brand-name">Smart Warehouse</span>
+      </a>
+      <button type="button" class="sidebar-close icon-button" aria-label="{{ close_menu }}" title="{{ close_menu }}">
+        {{ ui_icon('M6 6l12 12M18 6L6 18') }}
+      </button>
+      <nav class="app-nav" aria-label="{{ nav_label }}">
+        <ul class="nav-list">
+          <li class="nav-group{% if pagename == root_doc %} is-current{% endif %}">{{ nav_link(root_doc, home_label, 'home') }}</li>
+          {% for section in sections %}
+            <li class="nav-group{% if section.active %} is-current{% endif %}">
+              {{ nav_link(section.doc, section.label, section.icon) }}
+              {% if section.active and section.children %}
+                <ul class="nav-children">
+                  {% for doc, label in section.children %}<li>{{ nav_link(doc, label) }}</li>{% endfor %}
+                </ul>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </aside>
+    <button class="sidebar-backdrop" type="button" tabindex="-1" aria-hidden="true"></button>
+    <header class="app-topbar">
+      <button class="sidebar-toggle icon-button" type="button" aria-controls="app-sidebar" aria-expanded="true" aria-label="{{ collapse_sidebar }}" title="{{ collapse_sidebar }}"
+              data-open="{{ open_menu }}" data-close="{{ close_menu }}" data-expand="{{ expand_sidebar }}" data-collapse="{{ collapse_sidebar }}">
+        <span class="control-icon sidebar-toggle-icon" aria-hidden="true"></span>
+      </button>
+      <form class="app-search" action="{{ pathto('search')|e }}" method="get" role="search">
+        <button type="submit" class="search-submit" aria-label="{{ search_label }}" title="{{ search_label }}">
+          <svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        </button>
+        <input type="search" name="q" aria-label="{{ search_label }}" placeholder="{{ search_label }}" data-short-placeholder="{{ 'Поиск' if ru else 'Search' }}" autocomplete="off">
+      </form>
+      {% include "languages.html" %}
+      <button type="button" class="theme-toggle icon-button" aria-label="{{ 'Тёмная тема' if ru else 'Dark theme' }}" aria-pressed="false" title="{{ 'Тёмная тема' if ru else 'Dark theme' }}">
+        <span class="control-icon theme-icon--dark" aria-hidden="true"></span>
+        <span class="control-icon theme-icon--light" aria-hidden="true"></span>
+      </button>
+    </header>
+    <main class="app-main" id="main-content" role="main" tabindex="-1">
+      <div class="page-layout">
+        <article class="article-card">
+          <div class="body">{% block body %}{% endblock %}</div>
+          {% if (prev or next) and pagename != root_doc %}
+            <nav class="page-links" aria-label="{{ 'Соседние страницы' if ru else 'Adjacent pages' }}">
+              {% if prev %}<a class="page-prev" rel="prev" href="{{ prev.link|e }}"><span>{{ _('Previous') }}</span><strong>{{ prev.title }}</strong></a>{% endif %}
+              {% if next %}<a class="page-next" rel="next" href="{{ next.link|e }}"><span>{{ _('Next') }}</span><strong>{{ next.title }}</strong></a>{% endif %}
+            </nav>
+          {% endif %}
+        </article>
+        {% if display_toc and pagename != root_doc %}
+          <aside class="page-toc" aria-label="{{ _('On this page') }}">
+            <details open>
+              <summary class="page-toc-title">{{ _('On this page') }}</summary>
+              {{ toc }}
+            </details>
+          </aside>
+        {% endif %}
+      </div>
+    </main>
+  </div>
+{% endblock %}

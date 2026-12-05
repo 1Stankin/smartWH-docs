@@ -11,12 +11,3 @@ msgstr "Далее"
 
 msgid "Previous"
 msgstr "Назад"
-
-msgid "Home"
-msgstr "Главная"
-
-msgid "Back to top"
-msgstr "К началу страницы"
-
-msgid "Made with "
-msgstr "Оформление — "
