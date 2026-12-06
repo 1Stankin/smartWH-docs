@@ -1,38 +1,36 @@
-# Smart Warehouse · Документация
+# Smart Warehouse 1.0.0
 
-Русский и английский справочники для оператора, кладовщика и команды разработки. Исходные статьи находятся в [docs/ru](docs/ru/index.md) и [docs/en](docs/en/index.md).
+[Документация на русском](https://1stankin.github.io/smartwh-site/ru/) · [English documentation](https://1stankin.github.io/smartwh-site/en/) · [Демонстрация](https://1stankin.github.io/smartwh-site/ru/demo/)
 
-## Локальный просмотр
+Оператор создаёт задания на карте склада. Кладовщик принимает их на Android, проверяет штрихкод и адрес ячейки, подтверждает количество. Сервер обновляет остатки и журнал операций.
 
-Требуются Python 3.12 и [uv](https://docs.astral.sh/uv/). Из корня репозитория выполните:
+## Материалы для жюри
+
+- [Презентация команды «1Станкин», 9 слайдов](docs/assets/downloads/presentations/ru.pdf)
+- [Видео работы на компьютере и телефоне, 1 минута 50 секунд](docs/assets/video/warehouse-demo.mp4)
+- [Скачать материалы 1.0.0, включая копию видео H.264](https://github.com/1Stankin/smartWH-docs/releases/tag/v1.0.0)
+- [Сценарий проверки размещения, перемещения и отбора](docs/ru/demo/index.md)
+
+## Запуск системы
+
+Установите три компонента версии 1.0.0 из выпусков [сервера](https://github.com/1Stankin/smartWH-backend/releases/tag/v1.0.0), [десктопа](https://github.com/1Stankin/smartWH-desktop/releases/tag/v1.0.0) и [Android](https://github.com/1Stankin/smartWH-android/releases/tag/v1.0.0). Для скачивания из приватных репозиториев войдите в GitHub с доступом к проекту.
+
+[Быстрый старт](docs/ru/getting-started/index.md) проведёт через запуск временного склада и подключение телефона по USB. [Первое задание](docs/ru/getting-started/first-task.md) позволяет сверить результат на двух устройствах.
+
+## Локальная сборка документации
+
+Из корня репозитория с Python 3.12 и [uv](https://docs.astral.sh/uv/) выполните
 
 ```bash
 uv sync --locked
 uv run python scripts/build.py
-uv run python -m http.server 8001 --bind 127.0.0.1 --directory _build/html
+uv run python -m http.server 8088 --bind 127.0.0.1 --directory _build/html
 ```
 
-Откройте [локальный сайт](http://127.0.0.1:8001/). Главная перенаправляет в русский раздел. Переключатель языка в меню открывает перевод текущей страницы. Сборка автономна от репозиториев и сервисов склада после установки зависимостей.
+Откройте [локальный сайт](http://127.0.0.1:8088/). Переключатель языка ведёт на ту же страницу в другой версии. Сборка проверяет соответствие разделов RU и EN, предупреждения Sphinx, внутренние ссылки, якоря и мультимедиа.
 
-## Как обновить статью
+## Обновление и публикация
 
-1. Сохраните обе версии по одинаковому относительному пути в `docs/ru/` и `docs/en/`. Добавьте новую страницу в `toctree` родительского раздела в обеих версиях.
-2. Храните общие изображения и файлы для скачивания в `docs/assets/`. Ссылайтесь на файл относительно статьи, чтобы Sphinx включил его в сборку. Назовите разные снимки одного экрана, например, `warehouse-map.ru.png` и `warehouse-map.en.png`.
-3. Соберите сайт командой `uv run python scripts/build.py`. Она проверяет соответствие путей RU/EN, предупреждения Sphinx и внутренние ссылки в собранном HTML, включая якоря, изображения, видео и субтитры.
-4. При смене версии серверного контракта возьмите `server/API.md` из выбранного коммита `smartWH-backend`, обновите обе страницы `development/api.md` и укажите полный SHA.
+Статьи в [docs/ru](docs/ru/index.md) и [docs/en](docs/en/index.md) используют одинаковые относительные пути. Новую статью добавляйте в оба оглавления. Общие файлы находятся в `docs/assets`. При обновлении API сверяйте обе языковые версии с [контрактом сервера](https://github.com/1Stankin/smartWH-backend/blob/main/server/API.md).
 
-Для редактирования русской версии с автоматическим обновлением браузера запустите в отдельном терминале:
-
-```bash
-uv run sphinx-autobuild -b dirhtml -c docs -D language=ru -A languages_root=http://127.0.0.1:8001/ --watch docs/assets --watch docs/_templates --watch docs/_themes --watch docs/conf.py --port 8002 docs/ru _build/live/ru
-```
-
-Для английской версии замените `ru` на `en`. На порту 8002 показывается выбранная версия. Переключатель языка ведёт к соответствующей статье в общей сборке на порту 8001.
-
-Презентации для жюри можно обновить командой `uv run --script scripts/build_presentations.py`. Для этого нужны Fontconfig и шрифты Noto Sans. На странице демонстрации также размещена запись десктопного приложения с субтитрами RU и EN.
-
-## Публикация через GitHub Pages
-
-Workflow **Documentation** собирает обе версии на pull request и при обновлении `main`. Для первого выпуска сделайте репозиторий документации публичным, в **Settings → Pages → Build and deployment → Source** выберите **GitHub Actions**, затем в **Actions → Documentation → Run workflow** выберите `main`. После успешной публикации адрес сайта — `https://1stankin.github.io/smartWH-docs/`. Каждый последующий push в публичный `main` обновляет сайт.
-
-В приватном репозитории workflow выполняет проверку сборки. Готовый сайт содержит собственные стили, поисковые индексы, изображения и PDF этикеток.
+GitHub Actions проверяет обе версии при изменении основной ветки. Готовый сайт публикуется из корня ветки `main` отдельного репозитория [smartwh-site](https://github.com/1Stankin/smartwh-site). Для обновления скопируйте в него содержимое `_build/html`, сохраните файл `.nojekyll`, проверьте изменения и отправьте их в основную ветку. GitHub Pages раздаёт статические страницы, изображения, презентации и видео.
