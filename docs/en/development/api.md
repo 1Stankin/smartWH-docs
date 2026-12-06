@@ -1,8 +1,6 @@
-# Warehouse HTTP API
+# Warehouse HTTP API 1.0.0
 
-Source: `smartWH-backend/server/API.md`, commit `b26a37c8f65291880feaeb3bff490fa4ce6cdffc`. The examples retain the product names and messages returned by this version of the server.
-
-Base URL: `http://<laptop-ip>:8000`. Open `/docs` on that server for the interactive reference or `/openapi.json` for the schema. Requests and responses use UTF-8 JSON. API errors carry the same two fields:
+The persistent local service runs at `http://127.0.0.1:8000`. The disposable server started by `python start_demo.py` listens at `http://127.0.0.1:8010`. Use HTTPS for remote sign-in. Open `/docs` on the server for the interactive reference or `/openapi.json` for the schema. Requests and responses use UTF-8 JSON. Errors contain a message and a code.
 
 ```json
 {"detail": "Это другой товар: Рис длиннозёрный", "code": "wrong_product"}
@@ -21,6 +19,9 @@ Display `detail` to the user. Branch on the stable machine-readable `code`.
 | `invalid_time` | 400 | A journal time filter has an invalid format |
 | `cell_not_found` | 404 | Unknown cell |
 | `product_not_found` | 404 | Unknown product |
+| `task_uid_required` | 428 | Missing `X-Task-Uid` for an existing task |
+| `stale_task` | 409 | The task UID no longer matches the open card |
+| `stale_warehouse` | 409 | The warehouse has changed since the client obtained `X-Warehouse-Token` |
 | `task_not_found` | 404 | Unknown task |
 | `unknown_code` | 404 / 409 | The catalogue has no matching barcode |
 | `wrong_product` | 409 | The scanned code belongs to a different product |
@@ -31,16 +32,40 @@ Display `detail` to the user. Branch on the stable machine-readable `code`.
 | `task_cancelled` | 409 | The task has been cancelled |
 | `already_done` | 200 / 409 | A repeated confirmation returns `ok: false`; an attempt to cancel the completed task returns 409 |
 
+## Employee accounts
+
+In `smartWH-backend/server`, activate the server environment and use the same `WMS_DB` as the running service. Create the first administrator with `python create_admin.py --login admin --name "Administrator"` and enter the password twice when prompted. Send `Authorization: Bearer <token>` with authenticated requests. Sessions last 12 hours.
+
+| Endpoint | JSON fields | Result |
+| --- | --- | --- |
+| `POST /auth/login` | `login`, `password` | 200 with `token`, `name`, `login`, `role` and `expires_at` in UTC |
+| `GET /employees` | None | 200 with an `employees` array of employee names and logins, sorted by name and login. Administrator only. |
+| `POST /employees/invitations` | `{}` | 201 with `code`, `expires_at` in UTC and `qr_png_base64`. Administrator only. |
+| `POST /auth/register` | `code`, `name`, `login`, `password` | 201 with a new `employee` session |
+| `POST /auth/logout` | `{}` | 200 with `{"ok":true}`. Revokes this session. |
+
+An invitation is valid for 24 hours and can be used once. The server returns a Base64-encoded PNG without a data URI prefix. Its QR payload is `smartwh:invite:v1:<CODE>`. Submit the 12 hexadecimal digits in `code`. Letter case and spaces between groups are ignored. Logins are case-insensitive and contain 1–64 characters. Names contain 1–100 characters and new passwords must contain 10–256 characters. A login conflict leaves the invitation usable.
+
+After the first administrator is created, only administrators can create, cancel or delete tasks, import a dataset or reset the warehouse. Guests can still read warehouse data, scan and confirm tasks. If the caller supplies a session when confirming a task, the server verifies it and records the employee. Imports and resets preserve accounts, invitations and sessions.
+
+| HTTP | Code | Cause |
+| --- | --- | --- |
+| 400 | `invalid_code` | Invalid, expired or used invitation |
+| 401 | `invalid_credentials` | Incorrect login or password |
+| 401 | `login_required`, `invalid_session` | Sign-in required or session no longer valid |
+| 403 | `admin_required` | Administrator role required |
+| 409 | `login_taken` | Login already in use |
+
 ## Warehouse state
 
 ### `GET /state?rows=true`
 
 Returns the data needed to draw the warehouse map, including server-calculated totals.
 
-- With `rows=false`, each cell contains its metrics and `skus` (number of different products). Omitting the product rows makes the response about 2.5 times smaller on the reference dataset. Fetch cell contents separately with `GET /cells/{address}/stock`.
-- The server supports gzip when the client sends `Accept-Encoding: gzip`. The reference payload shrinks from 15.6 KB to 2.3 KB. Qt and OkHttp handle compression.
-- The response includes an `ETag`. Send it back in `If-None-Match` on the next poll. When the warehouse is unchanged the server replies `304 Not Modified` with an empty body.
-- The `version` counter changes together with the `ETag` when tasks are created, confirmed or cancelled, or the warehouse is reset.
+- With `rows=false`, each cell contains its metrics and `skus` (number of different products). Fetch its contents with `GET /cells/{address}/stock`.
+- Send `Accept-Encoding: gzip` to allow compression.
+- Return the response `ETag` in `If-None-Match` on subsequent requests with the same `rows` value. An unchanged response returns `304 Not Modified` with an empty body.
+- The `version` counter changes when tasks are created, confirmed, cancelled or deleted, or the warehouse is imported or reset.
 
 ```json
 {
@@ -53,7 +78,7 @@ Returns the data needed to draw the warehouse map, including server-calculated t
       "total": 10, "reserved": 0, "free": 90, "fill_percent": 10,
       "rows": [
         {"sku": "SKU-0001", "name": "Вода питьевая", "barcode": "2000000000015",
-         "unit": "шт.", "category": "Напитки", "qty": 10, "lot": "LOT-0001"}
+         "unit": "бут.", "category": "Напитки", "qty": 10, "lot": null}
       ]
     }
   ]
@@ -67,7 +92,7 @@ Returns the data needed to draw the warehouse map, including server-calculated t
 | `fill_percent` | Occupied share of `capacity`, ready to display on the heat map |
 | `reserved` | Incoming units from open placement and transfer tasks |
 | `free` | Additional units the cell can accept, calculated as `capacity - total - reserved`. The value is `null` when capacity is unspecified. |
-| `reset_token` | Changes after a warehouse reset or dataset import. Reload cells, products, tasks and journal entries when it changes. IDs can recur after a reset of the bundled dataset. |
+| `reset_token` | Changes after a warehouse reset or dataset import. Reload cells, products, tasks and journal entries when it changes. Task numbers keep increasing after a reset or import within the same database. A new database can reuse a number. |
 
 ### `GET /cells/{address}/stock`
 
@@ -77,14 +102,14 @@ Returns one cell in the same format as an item in `/state`. Addresses accept eit
 
 ### `GET /products?q=&in_stock=&limit=&offset=`
 
-- `q` matches a substring of the product name, SKU or barcode.
+- `q` accepts up to 100 characters and searches the display name, original label (`source_name`), SKU and barcode.
 - `in_stock=true` filters to products with stock.
 - `limit` ranges from 1 to 500 (default 100). Use `offset` to skip results.
 
 ```json
-{"count": 1, "products": [
+{"reset_token":"2026-12-05T13:42:37.154319+00:00", "count": 1, "products": [
   {"sku": "SKU-0001", "name": "Вода питьевая", "barcode": "2000000000015",
-   "unit": "шт.", "category": "Напитки", "total": 6}
+   "unit": "бут.", "category": "Напитки", "source_name": null, "total": 6}
 ]}
 ```
 
@@ -123,11 +148,17 @@ Ranks cells for receiving the requested units. Cells already holding the product
 
 ## Tasks
 
+Every task has a numeric `id` for URLs and an immutable `task_uid` of 32 hexadecimal digits. A replacement database can reuse a number. **Send `X-Task-Uid` with the `task_uid` from the open task** on `POST /tasks/{id}/scan`, `POST /tasks/{id}/confirm`, `POST /tasks/{id}/cancel` and `DELETE /tasks/{id}`. On `409 stale_task`, close the card and refresh the queue. Never retry an old command with a replacement UID.
+
 ### `POST /tasks` → 201
 
-The following lines are three separate requests:
+Send the `reset_token` from `GET /state` in the optional `X-Warehouse-Token` header. If the warehouse changed while the operator was filling out the form, the server returns `409 stale_warehouse`. Omitting this header skips the check.
 
-```json
+Both `qty` and any supplied `actual_qty` must be integers between 1 and 100,000. The actual quantity cannot exceed the plan. A placement cannot bring the warehouse total above 2,147,483,647 units.
+
+Each line is a separate request.
+
+```text
 {"type": "place", "to_address": "A-1-1", "sku": "SKU-0001", "qty": 10}
 {"type": "move",  "from_address": "A-1-1", "to_address": "A-1-2", "sku": "SKU-0001", "qty": 4}
 {"type": "pick",  "from_address": "A-1-2", "sku": "SKU-0001", "qty": 3}
@@ -139,23 +170,31 @@ For placement and transfer, the server checks destination capacity **at creation
 
 ```json
 {
-  "id": 1, "type": "place", "type_label": "Размещение",
+  "id": 1, "task_uid": "602dbe4d05714c38a0c51bde292dcba7", "type": "place", "type_label": "Размещение",
   "from_address": null, "to_address": "A-1-1",
-  "qty": 10, "status": "new",
+  "qty": 10, "planned_qty": 10, "actual_qty": null, "status": "new",
   "sku": "SKU-0001", "product_name": "Вода питьевая",
-  "barcode": "2000000000015", "unit": "шт.",
+  "barcode": "2000000000015", "unit": "бут.",
   "created_at": "2026-12-05T09:12:00+00:00", "done_at": null,
   "cancelled_at": null, "scanned_code": null, "scanned_address": null
 }
 ```
 
-### `GET /tasks?status=&type=`
+### `GET /tasks?type=place&limit=50`
 
-Lists tasks, newest first. Available `status` filters: `new`, `done`, `cancelled`. Available `type` filters: `place`, `move`, `pick`.
+Tasks are ordered by descending `id`. Optionally filter by `status` (`new`, `done`, `cancelled`) and `type` (`place`, `move`, `pick`). Omit `limit` for all matches or request 1–500 items per page.
+
+The response includes `tasks`, `reset_token` and `new_count`. The count covers all open tasks in the warehouse regardless of filters. When `has_more` is true, keep the same filters and set `before_id` to `next_before_id`. The server returns only tasks with smaller IDs. The last page has `next_before_id: null`. On a changed `reset_token`, discard the old pages and cursor and start again. Reuse the `ETag` in `If-None-Match` only for the same query. An unchanged page returns HTTP 304 with no body.
 
 ### `GET /tasks/{task_id}`
 
-Returns one task.
+The creation, list and single-task responses expose the same quantity fields.
+
+| Field | New or cancelled | Completed |
+| --- | --- | --- |
+| `planned_qty` | Original plan | Original plan, or `null` for tasks completed before schema version 7 |
+| `actual_qty` | `null` | Quantity posted to stock |
+| `qty` | Original plan | Quantity posted to stock, retained for compatibility |
 
 ### `DELETE /tasks/{task_id}`
 
@@ -178,7 +217,7 @@ Checks the product code or cell address before execution. Stock stays the same.
 {
   "ok": true, "task": 3, "match": true,
   "product": {"sku": "SKU-0001", "name": "Вода питьевая",
-              "barcode": "2000000000015", "unit": "шт.", "category": "Напитки"},
+              "barcode": "2000000000015", "unit": "бут.", "category": "Напитки"},
   "expected_addresses": ["A-1-2"],
   "scanned_address": "A-1-2"
 }
@@ -237,11 +276,13 @@ On success:
 | Cancelled task | 409 `task_cancelled` |
 | Completed task | 200 `{"ok": false, "code": "already_done"}` |
 
-The server guarantees that repeating the confirmation leaves stock unchanged.
+If the response is lost, read `GET /tasks/{task_id}` and compare `task_uid` with the original. If it matches and the status is `done`, use `actual_qty`. A repeated confirmation leaves stock unchanged.
 
 ## Journal
 
 ### `GET /log`
+
+New entries include `task_uid`, `planned_qty` and the posted `qty`. Older records can have null fields. Only administrators receive `scanned_code` and `scanned_address`. The `employee_name` and `employee_id` fields are null on guest reads, anonymous confirmations and legacy entries without employee information. Time filters include `since` and exclude `before`. Dates without a time zone are interpreted as UTC.
 
 | Query parameter | Meaning |
 | --- | --- |
@@ -282,6 +323,10 @@ Returns the service name, version and links to the interactive documentation and
 {"ok": true, "service": "wms"}
 ```
 
+### `GET /dataset/export`
+
+Downloads `warehouse-dataset.json` in `seed.json` format. The `cells`, `products` and `stock` arrays contain a snapshot of all cells, the catalogue and current stock, including lot and update time. Accounts, tasks and journal entries are excluded. The import limit is 16 MiB.
+
 ### `POST /dataset/import`
 
 Replaces the warehouse cells, catalogue and initial stock, and clears tasks and journal entries. Clients should ask the operator for confirmation before submitting. Send the dataset directly in the request body.
@@ -320,7 +365,7 @@ The returned `reset_token` matches the value now served by `/state`. Clients can
 
 1. Read stock quantities, totals and fill percentages from the warehouse state.
 2. Let the server decide whether an operation passes validation.
-3. Polling `/state` every 1.5–2 seconds is sufficient.
+3. Use `If-None-Match` to refresh the map and task queue.
 4. Read the barcode printed on the product label. The source `products.csv` can contain an incorrect check digit.
 5. Handle errors using `code` and show `detail` to the user.
 6. Journal timestamps are in UTC. Format them for display in the client.

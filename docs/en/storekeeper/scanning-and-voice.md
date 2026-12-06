@@ -1,11 +1,21 @@
-# Labels and stock lookup
+# Product scanning and voice stock queries
 
-Products carry an **EAN-13 barcode**. Each location has a **QR code containing its address**. When picking, compare the code read by the scanner with the **Штрихкод** (Barcode) field in the task. On some demo labels the printed check digit differs from the one encoded in the bars. For manual entry, use the code shown in the task. When moving stock, compare the shelf addresses to the direction of the arrow on the task card.
+## Match the product for a pick
 
-| Action | Where to perform it in this version |
-| --- | --- |
-| Match the item | Find **Штрихкод** (Barcode) in the mobile task description and compare it with the scanner reading. |
-| Validate a scanned barcode during a pick | Select **Штрихкод** in the desktop confirmation form. Use a keyboard-input scanner or type the digits. An incorrect product code keeps the task open. |
-| Look up the contents of a location | Find the address in **Карта склада** (Warehouse map) on the desktop. Its card shows the items and their current quantities. |
+1. Open a new pick task. Tap **Сканировать код** (Scan code), grant camera access and aim at the product’s EAN-13 barcode or product QR code. A QR code on the shelf identifies the bin.
+2. The phone sends the scanned code for validation. For manual entry, fill in **Штрихкод товара** (Product barcode) and tap **Проверить код** (Check code). On some [printable labels](../demo/index.md), the printed digits differ from the encoded bars. For manual entry, use the code from the product catalogue.
+3. Check the product name and SKU at the top of the task and the barcode under **Товар проверен** (Product verified). To check another label, tap **Сканировать снова** (Scan again) or the pencil beside the verified code. An unknown code or another product’s code produces an error. Retry with the correct label. Stock changes after you confirm the bin and quantity in the [task](operations.md).
 
-Android build `d8106a7` has no camera scanner, voice query or spoken response. The [demo walkthrough and printable labels](../demo/index.md) cover the available barcode checks.
+Keep one label inside the scanner frame. If the camera is unavailable, tap **Ввести код вручную** (Enter code manually). The product code is optional for putaway and transfers. If you enter a code, validate it. After an error, those two modes offer **Продолжить без проверки товара** (Continue without checking the item). A pick always requires a matching code.
+
+## Check the bin address
+
+Tap the scanner icon next to the address and aim at a bin QR code, such as `A-1-1`. Check this address separately from the product label. The pick bin is prefilled. Tap the pencil to edit it. Scanning the bin is optional for putaway and transfers. If supplied, the address must match a bin on the task. Either end of a transfer route is accepted.
+
+## Look up a bin by voice
+
+On the task screen, tap **Остатки голосом → Назвать адрес** (Stock by voice → Say bin address), grant microphone access and say «Остатки в ячейке А-1-1» (Stock in bin A-1-1). Check the recognized address next to the result. The phone retrieves products and quantities from the server and reads them aloud when a Russian voice is available. The system speech recognition service may require internet access.
+
+If the address was misheard or voice input is unavailable, enter `A-1-1` under **Ввести адрес вручную** (Enter address manually) and tap the arrow on the right.
+
+For spoken output, install a Russian voice that works offline in Android's text-to-speech settings. If no suitable voice is available, the app still displays the products and quantities. If the recognizer reports a microphone access error, check the Android permissions for both SmartWH and the recognition service.

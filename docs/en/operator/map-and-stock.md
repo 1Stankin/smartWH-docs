@@ -2,16 +2,22 @@
 
 ## Find an item
 
-1. Open **Товары** (Products). Enter a name, SKU or barcode. Try `SKU-0001` in the test warehouse.
+1. Open **Товары** (Products). Enter a product name, original label name, category, SKU or barcode. Try `SKU-0001` in the test warehouse.
 2. Select a result. The details show its unit of measure, total stock and quantity at each address.
 3. To move or pick stock at a particular location, select that location's row. The task form uses it as the source.
 
 ## Inspect a location
 
-Open **Карта склада** (Warehouse map), enter an address in **Адрес ячейки** and click **Найти** (Find). You can also click a location on the map. Its card lists the contents, total units, capacity and percentage occupied. The legend below the map explains the colours.
+Open **Карта склада** (Warehouse map), enter an address in **Адрес, название или код товара** (Address, name or product code) and click **Найти** (Find). You can also click a location on the map. Its card lists the contents, total units, capacity and percentage occupied. The legend below the map explains the colours.
+
+## Select an item in a mixed bin
+
+Search the map by product name, SKU or barcode and click **Найти** (Find). Each result includes an address, SKU and quantity. Select a match from the list to highlight the corresponding item in the bin details.
+
+If you click a bin with several items directly on the map, select an item in its contents first. This enables **Переместить** (Move) and **Отобрать отсюда** (Pick from here). Verify the source and SKU in the form. For example, a search for tea in a bin that also contains cables carries the tea SKU into the form. Use **Разместить сюда** (Place here) for an empty bin.
 
 ![Warehouse map with A-1-2 selected and one unit remaining](../../assets/screenshots/desktop/warehouse-map.png)
 
-After the demo pick, `A-1-2` holds one unit of water. Look up `A-1-1` to check the other end of the move: six units remain there. Click **Обновить** (Refresh) if another workstation confirmed a task.
+After the demo pick, `A-1-2` holds one unit of water. Look up `A-1-1` to check the other end of the move. Six units remain there. Click **Обновить** (Refresh) if another workstation confirmed a task.
 
 Zoom in with **+** or **Ctrl + mouse wheel**. Choose **Весь склад** (Entire warehouse) to return to the overview.
