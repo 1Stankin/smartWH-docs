@@ -26,6 +26,17 @@
 {% block relbar2 %}{% endblock %}
 {% block footer %}{% endblock %}
 {% block content %}
+  {% if pagename == root_doc %}
+    {# The desktop tile encodes coverage in green (204 to 174). Tint it #c62828. #}
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <filter id="warehouse-light-pattern" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0 0 0 0 0.77647
+                                             0 0 0 0 0.15686
+                                             0 0 0 0 0.15686
+                                             0 -1.5 0 0 1.2"/>
+      </filter>
+    </svg>
+  {% endif %}
   <a class="skip-link" href="#main-content">{{ 'К содержанию' if ru else 'Skip to content' }}</a>
   <div class="app-shell{% if pagename == root_doc %} is-home{% elif pagename == 'search' %} is-search{% endif %}">
     <aside class="app-sidebar" id="app-sidebar" aria-label="{{ nav_label }}">
