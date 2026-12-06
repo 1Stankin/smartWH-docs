@@ -4,9 +4,9 @@
 
 {download}`Скачать презентацию для жюри (PDF, 9 слайдов) <../../assets/downloads/presentations/ru.pdf>`
 
-## Скринкаст десктопного приложения
+## Работа оператора и кладовщика на компьютере и телефоне
 
-<video controls playsinline preload="metadata" aria-label="Скринкаст десктопного приложения" style="width: 100%; height: auto">
+<video controls playsinline preload="metadata" aria-label="Работа оператора и кладовщика на компьютере и телефоне" style="width: 100%; height: auto">
   <source src="../_static/warehouse-demo.mp4" type="video/mp4">
   <track kind="captions" src="../_static/ru.vtt" srclang="ru" label="Русский" default>
   <track kind="captions" src="../_static/en.vtt" srclang="en" label="English">

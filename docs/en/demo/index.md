@@ -4,9 +4,9 @@ Follow one product on the map. Put away 10 units of drinking water in `A-1-1`, m
 
 {download}`Download the jury presentation (PDF, 5 slides) <../../assets/downloads/presentations/en.pdf>`
 
-## Desktop app screencast
+## Warehouse tasks on desktop and Android
 
-<video controls playsinline preload="metadata" aria-label="Desktop app screencast" style="width: 100%; height: auto">
+<video controls playsinline preload="metadata" aria-label="Warehouse tasks on desktop and Android" style="width: 100%; height: auto">
   <source src="../_static/warehouse-demo.mp4" type="video/mp4">
   <track kind="captions" src="../_static/ru.vtt" srclang="ru" label="Русский">
   <track kind="captions" src="../_static/en.vtt" srclang="en" label="English" default>
