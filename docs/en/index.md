@@ -2,7 +2,7 @@
 
 :::{container} home-intro
 
-Set up the test warehouse and connect both apps. Find guides for operators and warehouse workers, an overview of the system, and the API reference.
+Set up Smart Warehouse 1.0.0 and connect both apps. Find guides for operators and warehouse workers, an overview of the system, and the API reference.
 
 :::
 
@@ -35,7 +35,7 @@ Set up the test warehouse and connect both apps. Find guides for operators and w
   <a class="home-entry" href="demo/">
     <span class="home-glyph home-glyph-demo" aria-hidden="true"></span>
     <span class="home-title">Demonstration</span>
-    <span class="home-description">Watch the screencast and follow a product through putaway, transfer and picking.</span>
+    <span class="home-description">Download the slides, watch the video and run the live walkthrough.</span>
   </a>
 </nav>
 
