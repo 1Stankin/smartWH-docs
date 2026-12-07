@@ -90,6 +90,14 @@
     </header>
     <main class="app-main" id="main-content" role="main" tabindex="-1">
       <div class="page-layout">
+        {% if display_toc and pagename != root_doc %}
+          <aside class="page-toc" aria-label="{{ _('On this page') }}">
+            <details open>
+              <summary class="page-toc-title">{{ _('On this page') }}</summary>
+              {{ toc }}
+            </details>
+          </aside>
+        {% endif %}
         <article class="article-card">
           <div class="body">{% block body %}{% endblock %}</div>
           {% if (prev or next) and pagename != root_doc %}
@@ -107,14 +115,6 @@
             </nav>
           {% endif %}
         </article>
-        {% if display_toc and pagename != root_doc %}
-          <aside class="page-toc" aria-label="{{ _('On this page') }}">
-            <details open>
-              <summary class="page-toc-title">{{ _('On this page') }}</summary>
-              {{ toc }}
-            </details>
-          </aside>
-        {% endif %}
       </div>
     </main>
   </div>

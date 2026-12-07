@@ -299,6 +299,7 @@ button, summary { cursor: pointer; }
 .page-layout:has(.page-toc) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(180px, 18%, 250px);
+    grid-template-areas: "article contents";
     align-items: start;
     gap: clamp(14px, 2vw, 28px);
 }
@@ -308,7 +309,7 @@ button, summary { cursor: pointer; }
     border-radius: 16px;
     background: var(--card);
 }
-.article-card { padding: clamp(18px, 2.7vw, 40px); overflow-wrap: anywhere; }
+.article-card { grid-area: article; padding: clamp(18px, 2.7vw, 40px); overflow-wrap: anywhere; }
 .article-card h1, .article-card h2, .article-card h3, .article-card h4 { line-height: 1.23; text-wrap: pretty; }
 .article-card h1 { margin: 0 0 .6em; font-size: clamp(26px, 2.35vw, 35px); letter-spacing: -.035em; font-weight: 700; }
 .article-card h2 { margin: 1.6em 0 .55em; font-size: clamp(20px, 1.7vw, 25px); letter-spacing: -.02em; }
@@ -377,6 +378,7 @@ button, summary { cursor: pointer; }
 .article-card :is(td,th) p { margin: 0; }
 .article-card .admonition { margin: 1.2em 0; border-left: 3px solid var(--accent); padding: .25em 1em; background: var(--inset); }
 .page-toc {
+    grid-area: contents;
     position: sticky;
     top: calc(var(--bar) + 20px);
     max-height: calc(100dvh - var(--bar) - 40px);
@@ -458,7 +460,7 @@ button, summary { cursor: pointer; }
 @media (max-width: 960px) {
     .page-layout:has(.page-toc) { display: flex; flex-direction: column; }
     .page-layout > .article-card { width: 100%; }
-    .page-toc { position: static; width: 100%; order: -1; max-height: none; padding: 10px 15px; }
+    .page-toc { position: static; width: 100%; max-height: none; padding: 10px 15px; }
 }
 @media (max-width: 760px) {
     :root { --bar: 58px; }
@@ -480,17 +482,21 @@ button, summary { cursor: pointer; }
         width: 100%; height: auto; padding-bottom: 12px;
     }
     html:not([data-drawer]) :is(.sidebar-toggle, .sidebar-close, .theme-toggle) { display: none; }
-    .app-search { flex: 1; }
+    .app-search { flex: 1; height: 46px; }
     .app-search input { padding: 0 5px 0 0; font-size: 16px; }
-    .app-search button { width: 36px; }
-    .icon-button { width: 40px; height: 40px; }
-    .languages { font-size: 12px; }
-    .languages :is(a, span) { min-width: 30px; }
+    .app-search button { width: 44px; }
+    .icon-button { width: 44px; height: 44px; }
+    .languages { height: 48px; padding: 1px; font-size: 12px; }
+    .languages :is(a, span) { min-width: 44px; }
     .page-layout { padding: 14px 12px 24px; }
     .page-layout:has(.page-toc) { gap: 10px; }
     .page-links { gap: 8px; font-size: 13px; }
     .page-links a { gap: 4px; padding-inline: 0; }
     .article-card { padding: 16px; font-size: 15px; }
+    .article-card pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
 }
 @media (prefers-reduced-motion: no-preference) {
     :where(.nav-link, .icon-button, .languages a, .page-toc a, .page-links a, .app-search button) {
