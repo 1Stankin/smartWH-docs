@@ -9,8 +9,13 @@ Android cannot install the release over a debug build because their signing keys
 On first launch, enter the shared server URL in **Настройки → Подключение** (Settings → Connection) and tap **Сохранить адрес** (Save address). **Посмотреть примеры заданий без сервера** opens local examples. Tasks from the desktop do not appear in that mode.
 
 - For account access over the network, ask the administrator for an `https://` URL.
-- For a [demo warehouse](../getting-started/index.md) started with `python start_demo.py`, enable USB debugging, connect the phone and authorize the computer. Run `adb reverse tcp:8010 tcp:8010` on the computer and enter `http://127.0.0.1:8010/` on the phone. If the server uses port `8000`, replace `8010` in both command arguments and in the URL.
-- If the connection drops after reconnecting the cable, check `adb devices`, run the reverse command again and tap **Повторить** (Retry). Open the server URL with the path `/health` in the phone's browser and look for `"ok": true`.
+- If the connection fails, open the server URL with `/health` appended in the phone browser. Look for `"ok": true` and tap **Повторить** (Retry) in the app.
+
+## Connect over USB
+
+For a local server without network access, install Android SDK Platform-Tools on the computer. Enable USB debugging on the phone, connect the cable and authorize the computer. Run `adb devices` on the computer and check that the phone's status is `device`.
+
+For a local server on port `8000`, run `adb reverse tcp:8000 tcp:8000` and save `http://127.0.0.1:8000/` on the phone. For another port, change both command arguments and the URL. Repeat the command after reconnecting the cable.
 
 ## Identify the worker
 

@@ -2,7 +2,7 @@
 
 The operator creates tasks in the Qt application and the storekeeper confirms them on Android. In network mode both clients connect to the same FastAPI server. The server stores warehouse state in SQLite. When the operator creates a task, the phone retrieves it the next time it refreshes the list for that operation type.
 
-Both clients and the backend in **1.0.0** share the same [API contract](api.md). The persistent local service uses `127.0.0.1:8000`. The disposable warehouse started by `python start_demo.py` uses `127.0.0.1:8010`. Configure HTTPS for remote sign-in. To sign in over USB, run `adb reverse tcp:8010 tcp:8010` and set the phone to `http://127.0.0.1:8010/`.
+Both clients and the server in **1.0.0** share the same [API contract](api.md). See the [administrator guide](../administration/index.md) for server setup, network access and imports. Use a disposable database for [automated tests](testing.md).
 
 ![Desktop and Android call FastAPI over HTTP. The server stores warehouse data in SQLite.](../../assets/diagrams/architecture.svg)
 

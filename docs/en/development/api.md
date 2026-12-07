@@ -46,7 +46,7 @@ In `smartWH-backend/server`, activate the server environment and use the same `W
 
 An invitation is valid for 24 hours and can be used once. The server returns a Base64-encoded PNG without a data URI prefix. Its QR payload is `smartwh:invite:v1:<CODE>`. Submit the 12 hexadecimal digits in `code`. Letter case and spaces between groups are ignored. Logins are case-insensitive and contain 1–64 characters. Names contain 1–100 characters and new passwords must contain 10–256 characters. A login conflict leaves the invitation usable.
 
-After the first administrator is created, only administrators can create, cancel or delete tasks, import a dataset or reset the warehouse. Guests can still read warehouse data, scan and confirm tasks. If the caller supplies a session when confirming a task, the server verifies it and records the employee. Imports and resets preserve accounts, invitations and sessions.
+Until the first administrator is created, anyone with server access can create, cancel or delete tasks, import a dataset or reset the warehouse. Creating an administrator restricts those actions to administrators. Guests can still read warehouse data, scan and confirm tasks. If the caller supplies a session when confirming a task, the server verifies it and records the employee. Imports and resets preserve accounts, invitations and sessions.
 
 | HTTP | Code | Cause |
 | --- | --- | --- |

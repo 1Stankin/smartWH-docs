@@ -2,7 +2,7 @@
 
 :::{container} home-intro
 
-Запустите тестовый склад Smart Warehouse 1.0.0 и подключите приложения. Здесь собраны руководства для оператора и кладовщика, описание системы и справочник API.
+В Smart Warehouse оператор находит товар и выдаёт задания на компьютере. Кладовщик сверяет адрес и подтверждает количество на телефоне. Оба видят остатки одного склада.
 
 :::
 
@@ -22,10 +22,15 @@
     <span class="home-title">Кладовщику</span>
     <span class="home-description">Откройте задание на Android и сверьте товар, количество и адрес ячейки.</span>
   </a>
+  <a class="home-entry" href="administration/">
+    <span class="home-glyph home-glyph-admin" aria-hidden="true"></span>
+    <span class="home-title">Администратору</span>
+    <span class="home-description">Настройте сервер, загрузите данные склада и пригласите сотрудников.</span>
+  </a>
   <a class="home-entry" href="development/">
     <span class="home-glyph home-glyph-dev" aria-hidden="true"></span>
     <span class="home-title">Разработчику</span>
-    <span class="home-description">Изучите архитектуру, тестовые данные и проверки складских операций.</span>
+    <span class="home-description">Узнайте, как сервер хранит данные и синхронизирует карту и очередь заданий.</span>
   </a>
   <a class="home-entry" href="development/api/">
     <span class="home-glyph home-glyph-api" aria-hidden="true"></span>
@@ -41,5 +46,6 @@
 getting-started/index
 operator/index
 storekeeper/index
+administration/index
 development/index
 ```

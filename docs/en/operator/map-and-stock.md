@@ -2,7 +2,7 @@
 
 ## Find an item
 
-1. Open **Товары** (Products). Enter a product name, original label name, category, SKU or barcode. Try `SKU-0001` in the test warehouse.
+1. Open **Товары** (Products). Enter a product name, original label name, category, SKU or barcode.
 2. Select a result. The details show its unit of measure, total stock and quantity at each address.
 3. To move or pick stock at a particular location, select that location's row. The task form uses it as the source.
 
@@ -18,6 +18,6 @@ If you click a bin with several items directly on the map, select an item in its
 
 ![Warehouse map with A-1-2 selected and one unit remaining](../../assets/screenshots/desktop/warehouse-map.png)
 
-Click **Обновить** (Refresh) if another workstation confirmed a task.
+After a transfer, check both addresses. The source quantity drops by the number of units moved and the destination quantity increases by the same amount. If another device confirmed the task, click **Обновить** (Refresh) and compare the movement with the [log](tasks-and-log.md).
 
 Zoom in with **+** or **Ctrl + mouse wheel**. Choose **Весь склад** (Entire warehouse) to return to the overview.

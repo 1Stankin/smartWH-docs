@@ -2,7 +2,7 @@
 
 :::{container} home-intro
 
-Set up Smart Warehouse 1.0.0 and connect both apps. Find guides for operators and warehouse workers, an overview of the system, and the API reference.
+In Smart Warehouse, operators find stock and assign tasks on the desktop. Warehouse workers check bin addresses and confirm quantities on Android. Both apps share the same stock records.
 
 :::
 
@@ -22,10 +22,15 @@ Set up Smart Warehouse 1.0.0 and connect both apps. Find guides for operators an
     <span class="home-title">For warehouse workers</span>
     <span class="home-description">Open a task on Android and check the product, quantity and location.</span>
   </a>
+  <a class="home-entry" href="administration/">
+    <span class="home-glyph home-glyph-admin" aria-hidden="true"></span>
+    <span class="home-title">For administrators</span>
+    <span class="home-description">Set up the server, import warehouse data and invite staff.</span>
+  </a>
   <a class="home-entry" href="development/">
     <span class="home-glyph home-glyph-dev" aria-hidden="true"></span>
     <span class="home-title">For developers</span>
-    <span class="home-description">Explore the architecture, test data and warehouse operation checks.</span>
+    <span class="home-description">Learn how the server stores stock and keeps the map and task queue in sync.</span>
   </a>
   <a class="home-entry" href="development/api/">
     <span class="home-glyph home-glyph-api" aria-hidden="true"></span>
@@ -41,5 +46,6 @@ Set up Smart Warehouse 1.0.0 and connect both apps. Find guides for operators an
 getting-started/index
 operator/index
 storekeeper/index
+administration/index
 development/index
 ```

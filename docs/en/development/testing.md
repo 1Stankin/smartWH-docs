@@ -1,4 +1,4 @@
-# Test the build and warehouse workflow
+# Building and testing
 
 ## Backend
 
@@ -8,7 +8,7 @@ Use Python 3.12 with the dependencies in `server/requirements.txt`. Run the foll
 python -m unittest discover -v
 ```
 
-**The acceptance scenario resets the warehouse.** Start a dedicated server with a disposable database and the bundled dataset. The database is removed when the server stops.
+**The `scenario.py` script resets the warehouse.** Start a dedicated server with a disposable database and the bundled dataset. The database is removed when the server stops.
 
 ```bash
 python start_demo.py
@@ -21,9 +21,7 @@ curl -fsS http://127.0.0.1:8010/health
 WMS_BASE=http://127.0.0.1:8010 python scenario.py
 ```
 
-In PowerShell, set `$env:WMS_BASE = 'http://127.0.0.1:8010'` before running `python scenario.py`. The scenario runs 92 checks, including TC-01 through TC-06.
-
-Initially `SKU-0001` has no stock, and cells `A-1-1` and `A-1-2` are empty. After placing 10 units, transferring 4 and picking 3, the scenario checks the successive stock pairs **10/0**, **6/4** and **6/1**. It also checks rejection of an incorrect product barcode, repeated confirmation, map caching and journal filters. A failed check causes a nonzero exit code.
+In PowerShell, set `$env:WMS_BASE = 'http://127.0.0.1:8010'` before running `python scenario.py`. The script covers stock changes, barcode errors, duplicate confirmations, map caching and log filters. A failed check produces a nonzero exit code.
 
 ## Desktop
 
@@ -47,6 +45,8 @@ From `smartWH-android`, with JDK 21 and Android SDK 36.1:
 ```
 
 The first command builds the debug APK and runs lint and 35 unit tests. Use a test device or emulator for the second command. Debug and release APKs can have different signatures. Use a separate device if the phone already has an installation with data you need to keep. On a physical phone, enter the dedicated test warehouse address under **Настройки → Подключение** (Settings → Connection) and grant camera and microphone access when prompted.
+
+On a physical device, test [scanning and voice input](../storekeeper/scanning-and-voice.md). Compare a spoken stock query with a manual lookup for the same bin.
 
 ## Test a warehouse replacement
 

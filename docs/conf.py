@@ -24,6 +24,7 @@ SECTIONS = {
     "getting-started/index": ("package", "Быстрый старт", "Getting started"),
     "operator/index": ("layout-grid", "Оператору", "Operators"),
     "storekeeper/index": ("clipboard-check", "Кладовщику", "Warehouse workers"),
+    "administration/index": ("list-details", "Администратору", "Administrators"),
     "development/index": ("adjustments-horizontal", "Разработчику", "Developers"),
 }
 

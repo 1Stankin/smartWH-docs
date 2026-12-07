@@ -126,6 +126,7 @@
 .home-glyph-operator { --glyph: url("icons/layout-grid.svg"); }
 .home-glyph-worker { --glyph: url("icons/clipboard-check.svg"); }
 .home-glyph-dev { --glyph: url("icons/adjustments-horizontal.svg"); }
+.home-glyph-admin { --glyph: url("icons/list-details.svg"); }
 .home-glyph-api::before {
     content: "{ }";
     width: auto;

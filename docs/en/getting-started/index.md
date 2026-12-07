@@ -1,60 +1,33 @@
 # Quick start
 
-Run a temporary warehouse on your computer. Create a task in the desktop app, confirm it on Android, then check the result on the map.
+If your warehouse is already running, ask the administrator for the server URL and sign-in details or an invitation. For a new warehouse, start by [setting up the server and importing your data](../administration/index.md).
 
-## 1. Download version 1.0.0
+## Install your app
 
-| Component | Download |
+| Device | Download |
 | --- | --- |
-| [Server](https://github.com/1Stankin/smartWH-backend/releases/tag/v1.0.0) | Extract `SmartWH-Backend-1.0.0.zip` and install Python 3.12. |
-| [Desktop app](https://github.com/1Stankin/smartWH-desktop/releases/tag/v1.0.0) | Choose the installer or portable ZIP for Windows x64, or the AppImage or DEB package for Linux x86-64. |
-| [Warehouse worker app](https://github.com/1Stankin/smartWH-android/releases/tag/v1.0.0) | Download the signed APK for Android 7.0 or later. Install Android SDK Platform-Tools on the computer for USB access. |
+| Computer | [Smart Warehouse Desktop 1.0.0](https://github.com/1Stankin/smartWH-desktop/releases/tag/v1.0.0). Choose the EXE installer or portable ZIP for Windows x64, or the AppImage or DEB package for Linux x86-64. |
+| Phone | [SmartWH 1.0.0 for Android 7.0 or later](https://github.com/1Stankin/smartWH-android/releases/tag/v1.0.0). Open the signed APK on the phone. If you have a debug build installed, [prepare for reinstallation](../storekeeper/index.md). |
 
-Use matching versions of all three components. If the phone has a debug build, [review the installation steps and save the server address](../storekeeper/index.md) before switching to the signed release.
+Use matching versions of the server and apps. For network access, use the `https://` address supplied by your administrator. Enter the base URL without `/health` or `/docs`. The guides include the Russian labels shown in the apps.
 
-## 2. Start a temporary warehouse
+## Connect to the warehouse
 
-Open a terminal in the extracted folder containing the `server` directory. Run the commands for your operating system.
+**On the computer**, open **Настройки → Адрес сервера** (Settings → Server address) and save the URL. If the server runs on this computer, the default is `http://127.0.0.1:8000`. Choose **Главная → Обновить** (Home → Refresh). To assign tasks, sign in as an administrator under **Сотрудники → Войти** (Employees → Sign in).
 
-**Linux and macOS**
+**On the phone**, open **Настройки → Подключение** (Settings → Connection), enter the URL and tap **Сохранить адрес** (Save address). Under **Настройки → Учётная запись** (Settings → Account), sign in or [register with an invitation](../storekeeper/index.md). Offline mode only shows local examples.
 
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r server/requirements.txt
-cd server
-python start_demo.py
-```
+## Start working
 
-**Windows PowerShell**
+- To receive goods, [create your first putaway task](first-task.md).
+- To locate an item or assign a pick, open the [map and stock guide](../operator/map-and-stock.md).
+- If you already have a task, open **Задания** (Tasks), select the operation type and [confirm the quantity handled](../storekeeper/operations.md).
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r server\requirements.txt
-cd server
-..\.venv\Scripts\python.exe start_demo.py
-```
+## If tasks are missing
 
-Keep the terminal open. Visit `http://127.0.0.1:8010/health` and check for `{"ok":true,"service":"wms"}`. Stopping the demo server deletes its temporary database. See the [developer guide](../development/index.md) for a persistent warehouse.
-
-## 3. Connect both apps
-
-1. In the desktop app open **Настройки → Адрес сервера** (Settings → Server address). Save `http://127.0.0.1:8010`. The sample warehouse map contains 40 bins.
-2. Connect the phone via USB, authorize debugging for your computer and run these commands in another terminal.
-
-```bash
-adb devices
-adb reverse tcp:8010 tcp:8010
-```
-
-3. On the phone open **Настройки → Подключение** (Settings → Connection). Enter `http://127.0.0.1:8010/` and tap **Сохранить адрес** (Save address). Offline examples use a separate task list.
-4. Open **Задания → Размещение** (Tasks → Putaway). Create [your first task](first-task.md) and compare the result on the phone and the desktop map.
-
-## Troubleshooting
-
-- Match both clients to the port printed by the server. Uvicorn defaults to `8000`. The demo script uses `8010`. Update the USB command if you change the port.
-- Run `adb reverse` again after reconnecting the cable. Check the same `/health` path on the phone and tap **Повторить** (Retry).
-- Use HTTPS for network sign-in. Local and USB connections support `127.0.0.1`. See [connections and accounts](../storekeeper/index.md).
+1. Open the server URL with `/health` appended in the device browser. If the response does not include `"ok": true`, check the warehouse network connection and server URL.
+2. Make sure both apps use the same warehouse. On a phone, `127.0.0.1` points to the phone itself. For a local cable connection, [set up USB forwarding](../storekeeper/index.md).
+3. Check the operation type and task number with the operator. Tap refresh beside **Очередь** (Queue). For older tasks, tap **Загрузить ещё задания** (Load more tasks).
 
 ```{toctree}
 :maxdepth: 1
