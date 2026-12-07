@@ -395,25 +395,47 @@ button, summary { cursor: pointer; }
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-    margin-top: 2rem;
-    padding-top: 1rem;
+    margin-top: 1.5rem;
+    padding-top: .35rem;
     border-top: 1px solid var(--line);
     font-size: 14px;
 }
 .page-links a {
-    display: grid;
-    align-content: center;
-    gap: 4px;
+    display: flex;
+    align-items: center;
+    justify-self: start;
+    gap: 8px;
     min-width: 0;
-    padding: 12px 14px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 6px 2px;
+    border-radius: 5px;
     color: var(--ink);
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
     text-decoration: none;
 }
+.page-links a:only-child { grid-column: 1 / -1; }
+.page-links .page-next {
+    grid-column: 2;
+    justify-self: end;
+    text-align: right;
+}
+.page-prev::before, .page-next::after {
+    content: "";
+    flex: none;
+    width: 17px;
+    height: 17px;
+    background: var(--accent);
+    mask: var(--page-chevron) center / contain no-repeat;
+}
+.page-prev { --page-chevron: url("icons/chevron-left.svg"); }
+.page-next { --page-chevron: url("icons/chevron-right.svg"); }
 @media (hover: hover) {
     .page-toc a:hover, .page-toc-title:hover { background: var(--inset); color: var(--ink); }
-    .page-links a:hover { background: var(--inset); border-color: var(--accent-line); color: var(--accent); }
+    .page-links a:hover { color: var(--accent); }
+    .page-links a:hover span { text-decoration: underline; text-underline-offset: .2em; }
 }
 .page-toc :is(a, summary):focus-visible { outline-offset: -2px; }
 .highlighted { background: #ffe478; color: #242016; }
@@ -421,14 +443,6 @@ button, summary { cursor: pointer; }
 #search-results li { padding: 1em 0; border-bottom: 1px solid var(--line); }
 #search-results li > a { font-weight: 600; }
 #search-results .context { margin-top: .4em; color: var(--muted); }
-.page-links a span { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; }
-.page-prev > span::before, .page-next > span::after {
-    content: ""; display: inline-block; vertical-align: -.2em;
-    width: 1.15em; height: 1.15em; background: currentColor; mask-size: contain;
-}
-.page-prev > span::before { mask-image: url("icons/chevron-left.svg"); }
-.page-next > span::after { mask-image: url("icons/chevron-right.svg"); }
-.page-next { grid-column: 2; justify-items: end; text-align: right; }
 
 @media (min-width: 761px) {
     html[data-sidebar="compact"] { --rail: 72px; }
@@ -474,8 +488,8 @@ button, summary { cursor: pointer; }
     .languages :is(a, span) { min-width: 30px; }
     .page-layout { padding: 14px 12px 24px; }
     .page-layout:has(.page-toc) { gap: 10px; }
-    .page-links { gap: 8px; }
-    .page-links a { padding: 10px; }
+    .page-links { gap: 8px; font-size: 13px; }
+    .page-links a { gap: 4px; padding-inline: 0; }
     .article-card { padding: 16px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: no-preference) {

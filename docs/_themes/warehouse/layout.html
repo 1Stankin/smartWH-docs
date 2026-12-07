@@ -94,8 +94,16 @@
           <div class="body">{% block body %}{% endblock %}</div>
           {% if (prev or next) and pagename != root_doc %}
             <nav class="page-links" aria-label="{{ 'Соседние страницы' if ru else 'Adjacent pages' }}">
-              {% if prev %}<a class="page-prev" rel="prev" href="{{ prev.link|e }}"><span>{{ _('Previous') }}</span><strong>{{ prev.title }}</strong></a>{% endif %}
-              {% if next %}<a class="page-next" rel="next" href="{{ next.link|e }}"><span>{{ _('Next') }}</span><strong>{{ next.title }}</strong></a>{% endif %}
+              {% if prev %}
+                <a class="page-prev" rel="prev" href="{{ prev.link|e }}" aria-label="{{ _('Previous') }}. {{ prev.title|striptags|e }}">
+                  <span>{{ prev.title }}</span>
+                </a>
+              {% endif %}
+              {% if next %}
+                <a class="page-next" rel="next" href="{{ next.link|e }}" aria-label="{{ _('Next') }}. {{ next.title|striptags|e }}">
+                  <span>{{ next.title }}</span>
+                </a>
+              {% endif %}
             </nav>
           {% endif %}
         </article>
