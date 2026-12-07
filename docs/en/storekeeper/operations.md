@@ -10,6 +10,13 @@ Before handling stock, match the task number, **Новое** (New) status, item 
 
 For a pick, [validate the product code](scanning-and-voice.md) and match **Ячейка отбора** (Pick bin) to the address on the shelf. Tap the pencil beside the address to edit it.
 
+```{screenshot} ../../assets/screenshots/android/pick-task.png
+:alt: Pick task showing the item, bin, quantity and barcode field
+:width: 320px
+
+Pick task before barcode verification
+```
+
 Under **Количество** (Quantity), enter the actual number of units handled, from 1 to the planned quantity, or use **−** and **+**. Tap the button at the bottom for your operation — **Подтвердить размещение** (Confirm putaway), **Подтвердить перемещение** (Confirm transfer) or **Подтвердить отбор** (Confirm pick).
 
 After a successful operation the phone returns to the list. The task shows **Выполнено** (Done), and the operator can verify the result on the map and in the [journal](../operator/tasks-and-log.md). If a code, bin or quantity is rejected, correct the indicated value before confirming.

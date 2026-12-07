@@ -6,6 +6,13 @@
 2. The phone sends the scanned code for validation. For manual entry, fill in **Штрихкод товара** (Product barcode) and tap **Проверить код** (Check code). If the label is hard to read, ask the operator to check the barcode in the product catalogue.
 3. Check the product name and SKU at the top of the task and the barcode under **Товар проверен** (Product verified). To check another label, tap **Сканировать снова** (Scan again) or the pencil beside the verified code. An unknown code or another product’s code produces an error. Retry with the correct label. Stock changes after you confirm the bin and quantity in the [task](operations.md).
 
+```{screenshot} ../../assets/screenshots/android/product-check.png
+:alt: Pick task after the product barcode has been verified
+:width: 320px
+
+Product verified in a pick task
+```
+
 Keep one label inside the scanner frame. If the camera is unavailable, tap **Ввести код вручную** (Enter code manually). The product code is optional for putaway and transfers. If you enter a code, validate it. After an error, those two modes offer **Продолжить без проверки товара** (Continue without checking the item). A pick always requires a matching code.
 
 ## Check the bin address
@@ -17,6 +24,13 @@ Tap the scanner icon next to the address and aim at a bin QR code, such as `A-1-
 On the task screen, tap **Остатки голосом → Назвать адрес** (Stock by voice → Say bin address), grant microphone access and say «Остатки в ячейке А-1-1» (Stock in bin A-1-1). Check the recognized address next to the result. The phone retrieves products and quantities from the server and reads them aloud when a Russian voice is available. The system speech recognition service may require internet access.
 
 If the address was misheard or voice input is unavailable, enter `A-1-1` under **Ввести адрес вручную** (Enter address manually) and tap the arrow on the right.
+
+```{screenshot} ../../assets/screenshots/android/stock-by-bin.png
+:alt: Stock lookup screen showing the item and quantity in the selected bin
+:width: 320px
+
+Stock by bin address
+```
 
 For spoken output, install a Russian voice that works offline in Android's text-to-speech settings. If no suitable voice is available, the app still displays the products and quantities. If the recognizer reports a microphone access error, check the Android permissions for both SmartWH and the recognition service.
 

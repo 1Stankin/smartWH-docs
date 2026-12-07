@@ -1,6 +1,9 @@
 """Common settings for the Russian and English editions."""
 
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+
+from docutils import nodes
+from docutils.parsers.rst.directives.images import Figure
 
 DOCS = Path(__file__).resolve().parent
 
@@ -29,6 +32,35 @@ SECTIONS = {
 }
 
 
+class ThemeScreenshot(Figure):
+    """Render a screenshot and its -dark counterpart with one caption."""
+
+    option_spec = {name: Figure.option_spec[name] for name in ("alt", "width")}
+
+    def run(self):
+        self.options.setdefault("width", "760px")
+        result = super().run()
+        figure = result[0]
+        if not isinstance(figure, nodes.figure):
+            return result
+
+        light = figure[0]
+        light["loading"] = "lazy"
+        dark = light.deepcopy()
+        path = PurePosixPath(light["uri"])
+        dark["uri"] = str(path.with_stem(f"{path.stem}-dark"))
+
+        figure["classes"].append("theme-screenshot")
+        figure.remove(light)
+        variants = nodes.container(
+            "",
+            nodes.container("", light, classes=["screenshot-light"]),
+            nodes.container("", dark, classes=["screenshot-dark"]),
+        )
+        figure.insert(0, variants)
+        return result
+
+
 def add_page_navigation(app, pagename, templatename, context, doctree):
     env = app.env
     sections = []
@@ -51,5 +83,6 @@ def add_page_navigation(app, pagename, templatename, context, doctree):
 
 
 def setup(app):
+    app.add_directive("screenshot", ThemeScreenshot)
     app.connect("html-page-context", add_page_navigation)
     return {"parallel_read_safe": True, "parallel_write_safe": True}

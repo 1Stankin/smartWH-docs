@@ -2,7 +2,7 @@
 
 ## Backend
 
-Use Python 3.12 with the dependencies in `server/requirements.txt`. Run the following commands from `smartWH-backend/server`. The 38 backend tests in 1.0.0 cover JSON, CSV and ZIP validation, reset, import rollback, migrations, employee roles, lots, queue pagination and warehouse replacement.
+Use Python 3.12 with the dependencies in `server/requirements.txt`. Run the following commands from `smartWH-backend/server`. The backend tests cover JSON, CSV and ZIP validation, reset, import rollback, migrations, employee roles, lots, queue pagination and warehouse replacement.
 
 ```bash
 python -m unittest discover -v
@@ -44,9 +44,15 @@ From `smartWH-android`, with JDK 21 and Android SDK 36.1:
 ./gradlew connectedDebugAndroidTest
 ```
 
-The first command builds the debug APK and runs lint and 35 unit tests. Use a test device or emulator for the second command. Debug and release APKs can have different signatures. Use a separate device if the phone already has an installation with data you need to keep. On a physical phone, enter the dedicated test warehouse address under **Настройки → Подключение** (Settings → Connection) and grant camera and microphone access when prompted.
+The first command builds the debug APK and runs lint and unit tests. Use a test device or emulator for the second command. Debug and release APKs can have different signatures. Use a separate device if the phone already has an installation with data you need to keep. On a physical phone, enter the dedicated test warehouse address under **Настройки → Подключение** (Settings → Connection) and grant camera and microphone access when prompted.
 
 On a physical device, test [scanning and voice input](../storekeeper/scanning-and-voice.md). Compare a spoken stock query with a manual lookup for the same bin.
+
+### Sign in on a test warehouse
+
+To test sign-in over HTTP, bind the server to `127.0.0.1`. Connect the desktop client directly and configure [USB port forwarding](../storekeeper/index.md) for the phone.
+
+Android debug builds from source allow sign-in over HTTP to numeric private IPv4 addresses. To enable the same mode for a desktop test build, add the CMake option `-DSMARTWH_ALLOW_LAN_HTTP=ON`. HTTP sends passwords and tokens without encryption. Use a dedicated test account on an isolated trusted network. Set up [HTTPS](../administration/index.md) for regular access over the network.
 
 ## Test a warehouse replacement
 

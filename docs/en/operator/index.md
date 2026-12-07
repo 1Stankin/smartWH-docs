@@ -2,7 +2,9 @@
 
 Use the desktop client to find stock, assign work to a storekeeper and check the resulting balances. Open **Главная** (Home). The connection indicator appears beside the greeting. Hover over it to check the server address. The dashboard lists occupied locations, new tasks and recent operations.
 
-![Desktop dashboard showing the test warehouse and three completed operations](../../assets/screenshots/desktop/overview.png)
+```{screenshot} ../../assets/screenshots/desktop/overview.png
+:alt: Home page showing server status, stock totals and recent operations
+```
 
 Start in **Товары** (Products) when you know what item you need, or open **Карта склада** (Warehouse map) if you have a location address. **Задания** (Tasks) tracks assignments. **Журнал** (Log) records completed stock movements. The guides use the Russian labels shown in the application.
 
@@ -14,11 +16,17 @@ Start in **Товары** (Products) when you know what item you need, or open *
 
 ## Sign in and invite employees
 
-Remote sign-in requires **HTTPS**. HTTP sign-in works on a loopback address such as `127.0.0.1`. An HTTP URL with the computer’s Wi-Fi address cannot be used to send a password.
+Use **HTTPS** in the release build when the server runs on another computer. If the server and client run on the same computer, you can use HTTP with `127.0.0.1`.
 
 Sign in as an administrator under **Сотрудники → Войти** (Employees → Sign in) to create, cancel or delete tasks and [import warehouse data](../administration/index.md).
 
 Choose **Добавить сотрудника** (Add employee) and show the QR code or share the one-time code with the storekeeper. Click **Обновить** (Refresh) after registration on Android. Open **Мой аккаунт** (My account) to check the login, role, server and session expiry or to sign out.
+
+```{screenshot} ../../assets/screenshots/desktop/employees.png
+:alt: Employees page showing the registered accounts
+
+Employee accounts
+```
 
 ```{toctree}
 :maxdepth: 1

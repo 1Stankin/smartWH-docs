@@ -321,6 +321,22 @@ button, summary { cursor: pointer; }
 .article-card figure, .article-card .figure { margin: 1.25em 0; }
 .article-card section > p > img, .article-card figure img { border-radius: 10px; }
 .article-card figure a, .article-card figure img { display: block; }
+.article-card .theme-screenshot { text-align: center; }
+.article-card .theme-screenshot .image-reference {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+}
+/* Use the corners captured from Niri and a subtle edge on white pages. */
+.article-card .theme-screenshot img { border-radius: 0; }
+.article-card .theme-screenshot .screenshot-light img {
+    border-radius: 6px;
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+}
+.theme-screenshot .screenshot-dark,
+[data-theme="dark"] .theme-screenshot .screenshot-light { display: none; }
+[data-theme="dark"] .theme-screenshot .screenshot-dark { display: block; }
 .article-card .headerlink { margin-left: .3em; opacity: 0; font-size: .8em; text-decoration: none; }
 .article-card :is(h1,h2,h3,h4):hover .headerlink, .article-card .headerlink:focus { opacity: 1; }
 .article-card code, .article-card pre, .article-card kbd { font-family: var(--mono); font-size: .89em; }

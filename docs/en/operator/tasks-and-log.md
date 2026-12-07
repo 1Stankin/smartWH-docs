@@ -14,7 +14,9 @@ Click **Создать** (Create). Under **Задания** (Tasks), the new row
 
 If the server did not confirm creation, refresh the queue and check whether the task appeared before submitting again. Otherwise you may create a duplicate. If the client reports a warehouse change, refresh and reopen the task. The same task number can occur in different warehouses.
 
-![Task queue showing a selected open placement and three completed tasks](../../assets/screenshots/desktop/tasks.png)
+```{screenshot} ../../assets/screenshots/desktop/tasks.png
+:alt: Task queue with a status filter and action buttons
+```
 
 ## Confirm the actual quantity
 
@@ -28,8 +30,10 @@ To withdraw an open task, select it and click **Отменить** (Cancel). Can
 
 ## Verify the movement
 
-Open **Журнал** (Log) and click **Обновить** (Refresh) if needed. Home and Log display the latest 100 operations. Find the entry by time, item and locations. Match the recorded quantity to the confirmed count, then inspect the location on the map.
+Open **Журнал** (Log) and click **Обновить** (Refresh) if needed. Home and Log display the latest 100 operations. Find the entry by time, item and locations. Hover over the row to see the task number. Check the logged quantity against the actual count, then inspect the location on the map. Sign in to see the worker’s name in **Исполнитель** (Worker) for movements they confirmed while signed in.
 
 While the window is visible, the client checks stock about every three seconds. Home also refreshes the queue and log. Tasks and Log each refresh their own list. If the last check is marked **Устарели** (Stale), restore the connection and click **Обновить** before starting a new operation.
 
-![Operation log showing a placement of ten units, a move of four and a pick of three](../../assets/screenshots/desktop/journal.png)
+```{screenshot} ../../assets/screenshots/desktop/journal.png
+:alt: Operation log showing movement type, locations and actual quantity
+```
