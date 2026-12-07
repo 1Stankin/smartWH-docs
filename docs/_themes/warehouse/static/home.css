@@ -12,6 +12,8 @@
 /* The title and introduction share one surface while retaining the Sphinx document title. */
 .is-home .body > section {
     --hero-surface: #fff7f6;
+    --hero-radius: 16px;
+    --hero-border: 1px;
     --hero-padding: clamp(20px, 4cqi, 44px);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -24,28 +26,23 @@
     content: "";
     grid-area: 1 / 1 / 3 / 2;
     z-index: -1;
-    border: 1px solid var(--line);
-    border-radius: 16px;
+    border: var(--hero-border) solid var(--line);
+    border-radius: var(--hero-radius);
     background-color: var(--hero-surface);
 }
-/* Match the desktop's lightHomePattern, fading the motif behind the text. */
-:root:not([data-theme="dark"]) .is-home .body > section::after {
+/* Fade the same motif into each theme's solid background. */
+.is-home .body > section::after {
     content: "";
     grid-area: 1 / 1 / 3 / 2;
     z-index: -1;
-    margin: 1px;
-    border-radius: 15px;
+    clip-path: inset(var(--hero-border) round calc(var(--hero-radius) - var(--hero-border)));
     background: url("images/BG_Tile.png") right center repeat;
     filter: url("#warehouse-light-pattern");
     mask-image: linear-gradient(95deg, transparent 46%, black);
     pointer-events: none;
 }
-[data-theme="dark"] .is-home .body > section::before {
-    background-image:
-        linear-gradient(95deg, var(--hero-surface) 15%, var(--hero-surface) 46%, rgb(35 35 35 / 90%)),
-        url("images/BG_Tile.png");
-    background-position: center, right center;
-    background-size: auto, 230px 230px;
+[data-theme="dark"] .is-home .body > section::after {
+    filter: url("#warehouse-dark-pattern");
 }
 .is-home .body > section > h1 {
     grid-area: 1 / 1;
