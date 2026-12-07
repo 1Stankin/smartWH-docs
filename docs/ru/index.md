@@ -32,11 +32,6 @@
     <span class="home-title">HTTP API</span>
     <span class="home-description">Посмотрите параметры запросов, примеры ответов и коды ошибок сервера.</span>
   </a>
-  <a class="home-entry" href="demo/">
-    <span class="home-glyph home-glyph-demo" aria-hidden="true"></span>
-    <span class="home-title">Демонстрация</span>
-    <span class="home-description">Скачайте презентацию, посмотрите видео и повторите сценарий для жюри.</span>
-  </a>
 </nav>
 
 ```{toctree}
@@ -47,5 +42,4 @@ getting-started/index
 operator/index
 storekeeper/index
 development/index
-demo/index
 ```

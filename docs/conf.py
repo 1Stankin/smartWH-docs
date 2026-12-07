@@ -5,8 +5,6 @@ from pathlib import Path
 DOCS = Path(__file__).resolve().parent
 
 project = "Smart Warehouse"
-author = "1Stankin"
-copyright = "2026, 1Stankin"
 locale_dirs = [str(DOCS / "locales")]
 extensions = ["myst_parser"]
 myst_enable_extensions = ["colon_fence"]
@@ -15,7 +13,6 @@ html_theme_path = [str(DOCS / "_themes")]
 html_theme = "warehouse"
 html_title = project
 html_favicon = str(DOCS / "assets/branding/logo.svg")
-html_static_path = [str(DOCS / "assets/video")]
 html_js_files = ["warehouse.js"]
 html_copy_source = False
 html_show_sourcelink = False
@@ -28,7 +25,6 @@ SECTIONS = {
     "operator/index": ("layout-grid", "Оператору", "Operators"),
     "storekeeper/index": ("clipboard-check", "Кладовщику", "Warehouse workers"),
     "development/index": ("adjustments-horizontal", "Разработчику", "Developers"),
-    "demo/index": ("list-details", "Демонстрация", "Demonstration"),
 }
 
 

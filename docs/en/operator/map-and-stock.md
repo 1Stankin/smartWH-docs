@@ -18,6 +18,6 @@ If you click a bin with several items directly on the map, select an item in its
 
 ![Warehouse map with A-1-2 selected and one unit remaining](../../assets/screenshots/desktop/warehouse-map.png)
 
-After the demo pick, `A-1-2` holds one unit of water. Look up `A-1-1` to check the other end of the move. Six units remain there. Click **Обновить** (Refresh) if another workstation confirmed a task.
+Click **Обновить** (Refresh) if another workstation confirmed a task.
 
 Zoom in with **+** or **Ctrl + mouse wheel**. Choose **Весь склад** (Entire warehouse) to return to the overview.

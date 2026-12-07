@@ -47,7 +47,7 @@ python create_admin.py --login admin --name "Администратор"
 | Метод | Поля JSON | Результат |
 |---|---|---|
 | `POST /auth/login` | `login`, `password` | 200, объект с `token`, `name`, `login`, `role` и `expires_at` (UTC) |
-| `GET /employees` | — | 200, `{"employees":[{"name":"Анна","login":"anna"}]}`. Требуется сеанс администратора |
+| `GET /employees` | — | 200, `{"employees":[{"name":"Кладовщик","login":"worker"}]}`. Требуется сеанс администратора |
 | `POST /employees/invitations` | `{}` | 201, одноразовый `code`, срок действия `expires_at` в UTC и изображение `qr_png_base64`. Требуется сеанс администратора |
 | `POST /auth/register` | `code`, `name`, `login`, `password` | 201, сеанс нового сотрудника с ролью `employee` |
 | `POST /auth/logout` | `{}` | 200, `{"ok": true}`. Завершает текущий сеанс |

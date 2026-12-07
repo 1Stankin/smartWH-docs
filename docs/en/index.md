@@ -32,11 +32,6 @@ Set up Smart Warehouse 1.0.0 and connect both apps. Find guides for operators an
     <span class="home-title">HTTP API</span>
     <span class="home-description">Look up request parameters, response examples and server error codes.</span>
   </a>
-  <a class="home-entry" href="demo/">
-    <span class="home-glyph home-glyph-demo" aria-hidden="true"></span>
-    <span class="home-title">Demonstration</span>
-    <span class="home-description">Download the slides, watch the video and run the live walkthrough.</span>
-  </a>
 </nav>
 
 ```{toctree}
@@ -47,5 +42,4 @@ getting-started/index
 operator/index
 storekeeper/index
 development/index
-demo/index
 ```

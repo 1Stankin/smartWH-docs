@@ -1,6 +1,6 @@
 # Your first task across two devices
 
-Start with [both clients connected](index.md) and empty bins `A-1-1` and `A-1-2` in the bundled warehouse. This task puts away 10 units of `SKU-0001` («Вода питьевая», drinking water). It is also the first step of the [jury demonstration](../demo/index.md).
+Start with [both clients connected](index.md) and empty bins `A-1-1` and `A-1-2` in the bundled warehouse. This task puts away 10 units of `SKU-0001` («Вода питьевая», drinking water).
 
 1. **On the desktop map**, select `A-1-1` and click **Разместить сюда** (Put away here). Select `SKU-0001`, enter `10` and click **Создать** (Create). Under **Задания** (Tasks), note the ID of the new row. The bin still contains 0 units until you confirm the task.
 2. **On Android**, open **Задания → Размещение** (Tasks → Putaway) and tap the refresh icon beside **Очередь** (Queue) if the list is already open. Select the matching task ID with status **Новое** (New). Verify bin `A-1-1` and the planned quantity of `10`.

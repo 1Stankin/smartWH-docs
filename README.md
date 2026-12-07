@@ -1,15 +1,8 @@
 # Smart Warehouse 1.0.0
 
-[Документация на русском](https://1stankin.github.io/smartWH-docs/ru/) · [English documentation](https://1stankin.github.io/smartWH-docs/en/) · [Демонстрация](https://1stankin.github.io/smartWH-docs/ru/demo/)
+[Документация на русском](https://1stankin.github.io/smartWH-docs/ru/) · [English documentation](https://1stankin.github.io/smartWH-docs/en/)
 
 Оператор создаёт задания на карте склада. Кладовщик принимает их на Android, проверяет штрихкод и адрес ячейки, подтверждает количество. Сервер обновляет остатки и журнал операций.
-
-## Материалы для жюри
-
-- [Презентация команды «1Станкин», 9 слайдов](docs/assets/downloads/presentations/ru.pdf)
-- [Видео работы на компьютере и телефоне, 1 минута 50 секунд](docs/assets/video/warehouse-demo.mp4)
-- [Скачать материалы 1.0.0, включая копию видео H.264](https://github.com/1Stankin/smartWH-docs/releases/tag/v1.0.0)
-- [Сценарий проверки размещения, перемещения и отбора](docs/ru/demo/index.md)
 
 ## Запуск системы
 

@@ -25,8 +25,6 @@ In PowerShell, set `$env:WMS_BASE = 'http://127.0.0.1:8010'` before running `pyt
 
 Initially `SKU-0001` has no stock, and cells `A-1-1` and `A-1-2` are empty. After placing 10 units, transferring 4 and picking 3, the scenario checks the successive stock pairs **10/0**, **6/4** and **6/1**. It also checks rejection of an incorrect product barcode, repeated confirmation, map caching and journal filters. A failed check causes a nonzero exit code.
 
-For a narrated sequence with API responses, run `WMS_BASE=http://127.0.0.1:8010 python demo_run.py` against the same disposable server. This script also resets the dataset.
-
 ## Desktop
 
 From `smartWH-desktop`, enable the build option for the test suite. Install the Qt Test module alongside Qt Widgets and Network. CTest runs the operator interface tests using the Qt `offscreen` platform and local HTTP test servers.
@@ -49,8 +47,6 @@ From `smartWH-android`, with JDK 21 and Android SDK 36.1:
 ```
 
 The first command builds the debug APK and runs lint and 35 unit tests. Use a test device or emulator for the second command. Debug and release APKs can have different signatures. Use a separate device if the phone already has an installation with data you need to keep. On a physical phone, enter the dedicated test warehouse address under **Настройки → Подключение** (Settings → Connection) and grant camera and microphone access when prompted.
-
-Follow the [demo walkthrough](../demo/index.md). Create the tasks on the desktop and confirm them on the phone. For a pick, check that an incorrect or unknown code produces an error and that a valid barcode appears under **Товар проверен** (Product verified) before confirmation. Verify the final stock of **6 / 1**, three journal entries and the spoken result for `A-1-1`. Also check that an unknown bin produces an error and that typing a known bin address returns the same stock.
 
 ## Test a warehouse replacement
 

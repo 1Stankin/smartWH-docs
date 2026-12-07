@@ -71,7 +71,7 @@ body {
 }
 a { color: var(--accent); text-underline-offset: .17em; }
 @media (hover: hover) { a:hover { color: var(--hover); } }
-a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, video:focus-visible {
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
@@ -317,7 +317,7 @@ button, summary { cursor: pointer; }
 .article-card p { margin: .65em 0 1em; }
 .article-card :is(ul, ol) { padding-left: 1.5em; }
 .article-card li + li { margin-top: .35em; }
-.article-card img, .article-card video { max-width: 100%; height: auto; }
+.article-card img { max-width: 100%; height: auto; }
 .article-card figure, .article-card .figure { margin: 1.25em 0; }
 .article-card section > p > img, .article-card figure img { border-radius: 10px; }
 .article-card figure a, .article-card figure img { display: block; }
